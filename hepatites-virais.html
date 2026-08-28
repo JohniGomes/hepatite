@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hepatites Virais — Resumo & Quiz</title>
+<style>
+  :root{
+    --bg-0:#04120e;
+    --bg-1:#071a15;
+    --bg-2:#0c241d;
+    --emerald:#12b886;
+    --emerald-soft:#2fe0ab;
+    --gold:#e8c468;
+    --text-0:#eaf6f1;
+    --text-1:#a9c4bb;
+    --text-dim:#6d8880;
+    --danger:#e2665e;
+    --ok:#3fd68f;
+    --line: rgba(47,224,171,0.14);
+    --card: rgba(255,255,255,0.02);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(18,184,134,0.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(232,196,104,0.07), transparent 55%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1) 45%, var(--bg-0));
+    color:var(--text-0);
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    min-height:100vh;
+    line-height:1.6;
+  }
+  a{color:var(--emerald-soft);}
+  .wrap{max-width:920px; margin:0 auto; padding:28px 18px 80px;}
+
+  /* HERO */
+  header.hero{
+    text-align:center;
+    padding:40px 10px 30px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--emerald-soft);
+    background:rgba(18,184,134,0.08);
+    border:1px solid var(--line);
+    padding:6px 14px; border-radius:999px;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);}
+  h1{
+    font-size:clamp(2rem, 6vw, 3.1rem);
+    margin:0 0 10px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    background:linear-gradient(135deg, var(--text-0) 20%, var(--emerald-soft) 65%, var(--gold) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .subtitle{color:var(--text-1); font-size:1rem; max-width:560px; margin:0 auto;}
+  .liver-icon{
+    width:64px; height:64px; margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:18px;
+    background:linear-gradient(160deg, rgba(18,184,134,0.25), rgba(232,196,104,0.08));
+    border:1px solid var(--line);
+  }
+  .liver-icon svg{width:34px;height:34px;}
+
+  /* SECTION SHELL */
+  section{margin-top:56px;}
+  .section-head{
+    display:flex; align-items:baseline; gap:12px; margin-bottom:22px;
+    border-bottom:1px solid var(--line); padding-bottom:14px;
+  }
+  .section-num{
+    font-family:"Consolas", monospace;
+    color:var(--gold); font-size:0.85rem; opacity:0.85;
+  }
+  .section-head h2{margin:0; font-size:1.5rem; font-weight:700; letter-spacing:-0.01em;}
+
+  /* SUMMARY CARDS */
+  .grid-cards{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:16px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 20px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; inset:0 0 auto 0; height:3px;
+    background:linear-gradient(90deg, var(--emerald), var(--gold));
+    opacity:0.85;
+  }
+  .card h3{margin:4px 0 10px; font-size:1.05rem; color:var(--emerald-soft);}
+  .card p, .card li{color:var(--text-1); font-size:0.92rem;}
+  .card ul{margin:0; padding-left:1.1em;}
+  .card li{margin-bottom:5px;}
+  .tag{
+    display:inline-block; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+    padding:2px 8px; border-radius:6px; margin-bottom:8px; margin-right:6px;
+    border:1px solid var(--line); color:var(--text-dim);
+  }
+  .tag.fecal{color:#7fd6ff; border-color:rgba(127,214,255,0.3); background:rgba(127,214,255,0.06);}
+  .tag.blood{color:var(--danger); border-color:rgba(226,102,94,0.3); background:rgba(226,102,94,0.06);}
+
+  table.markers{
+    width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:10px;
+  }
+  table.markers th, table.markers td{
+    text-align:left; padding:8px 10px; border-bottom:1px solid var(--line);
+  }
+  table.markers th{color:var(--gold); font-weight:600; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.04em;}
+  table.markers td{color:var(--text-1);}
+
+  .stat-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;}
+  .stat{
+    flex:1 1 140px;
+    background:rgba(18,184,134,0.06);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .stat .num{font-size:1.4rem; font-weight:800; color:var(--emerald-soft);}
+  .stat .lbl{font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* QUIZ */
+  #quiz-intro{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; text-align:center;
+  }
+  #quiz-intro p{color:var(--text-1); margin:0 0 16px;}
+  button{
+    font-family:inherit; cursor:pointer; border:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--emerald), #0a8f68);
+    color:#04120e; font-weight:700; font-size:0.95rem;
+    padding:13px 26px; border-radius:10px;
+    box-shadow:0 6px 20px rgba(18,184,134,0.25);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 10px 26px rgba(18,184,134,0.35);}
+  .btn-secondary{
+    background:transparent; border:1px solid var(--line); color:var(--text-1);
+    padding:12px 22px; border-radius:10px; font-size:0.9rem;
+  }
+  .btn-secondary:hover{border-color:var(--emerald-soft); color:var(--emerald-soft);}
+
+  #progress-wrap{
+    display:none;
+    align-items:center; gap:14px; margin-bottom:18px;
+  }
+  #progress-track{
+    flex:1; height:8px; border-radius:99px; background:rgba(255,255,255,0.06); overflow:hidden;
+  }
+  #progress-bar{height:100%; width:0%; background:linear-gradient(90deg, var(--emerald), var(--gold)); transition:width .3s ease;}
+  #progress-label{font-size:0.78rem; color:var(--text-dim); white-space:nowrap; font-variant-numeric:tabular-nums;}
+
+  #question-card{
+    display:none;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 22px;
+  }
+  #q-num{
+    font-size:0.75rem; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px;
+  }
+  #q-text{font-size:1.1rem; font-weight:600; margin:0 0 20px; color:var(--text-0);}
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .opt-btn{
+    text-align:left; background:rgba(255,255,255,0.02);
+    border:1px solid var(--line); color:var(--text-1);
+    padding:13px 16px; border-radius:10px; font-size:0.95rem;
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .opt-btn .letter{
+    flex:0 0 auto; width:22px; height:22px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.05); font-size:0.72rem; font-weight:700; color:var(--text-dim);
+  }
+  .opt-btn:hover:not(:disabled){border-color:var(--emerald-soft); color:var(--text-0);}
+  .opt-btn.correct{border-color:var(--ok); background:rgba(63,214,143,0.1); color:var(--ok);}
+  .opt-btn.correct .letter{background:var(--ok); color:#04120e;}
+  .opt-btn.wrong{border-color:var(--danger); background:rgba(226,102,94,0.1); color:var(--danger);}
+  .opt-btn.wrong .letter{background:var(--danger); color:#04120e;}
+  .opt-btn:disabled{cursor:default;}
+
+  #explain{
+    display:none; margin-top:16px; padding:14px 16px;
+    border-left:3px solid var(--gold); background:rgba(232,196,104,0.06);
+    border-radius:0 8px 8px 0; font-size:0.88rem; color:var(--text-1);
+  }
+  #next-wrap{display:flex; justify-content:flex-end; margin-top:20px;}
+
+  #result-card{
+    display:none; text-align:center;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:40px 24px;
+  }
+  #result-card .score{
+    font-size:3.2rem; font-weight:800;
+    background:linear-gradient(135deg, var(--emerald-soft), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin:6px 0;
+  }
+  #result-card .score-label{color:var(--text-dim); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;}
+  #result-msg{color:var(--text-1); margin:14px 0 24px; font-size:1rem;}
+  .result-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+
+  footer{
+    text-align:center; margin-top:70px; padding-top:24px;
+    border-top:1px solid var(--line);
+    color:var(--text-dim); font-size:0.78rem;
+  }
+
+  @media (max-width:520px){
+    .wrap{padding:20px 14px 60px;}
+    header.hero{padding:24px 4px 20px;}
+    .card{padding:16px;}
+    #question-card{padding:20px 16px;}
+    .result-actions{flex-direction:column;}
+    .btn-primary,.btn-secondary{width:100%;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="liver-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2fe0ab" stroke-width="1.6">
+        <path d="M4 10c0-3 3-6 8-6s9 2 9 6c0 5-3 9-8 9-2 0-3-1-4-1s-2 2-4 2-3-2-2-4c-2-1-3-3-3-6z"/>
+      </svg>
+    </div>
+    <div class="eyebrow"><span class="dot"></span> Estudo dirigido · Profa. Juliana Moraes</div>
+    <h1>Hepatites Virais</h1>
+    <p class="subtitle">Resumo dos vírus A, B e C — fisiopatologia, transmissão, marcadores sorológicos e prevenção — seguido de um quiz de 50 questões para fixação.</p>
+  </header>
+
+  <!-- SUMMARY -->
+  <section id="resumo">
+    <div class="section-head"><span class="section-num">01</span><h2>Resumo</h2></div>
+
+    <div class="grid-cards">
+
+      <div class="card" style="grid-column:1/-1;">
+        <h3>O que é hepatite</h3>
+        <p>Inflamação do fígado, com alteração das enzimas hepáticas (ALT/TGP, AST/TGO e GGT). Sinais clínicos comuns: náuseas, dor abdominal, icterícia e fadiga. A cor amarelada da icterícia vem do acúmulo de bilirrubina — produzida na degradação do heme, conjugada no fígado e eliminada pela bile e pelos rins.</p>
+      </div>
+
+      <div class="card">
+        <h3>Famílias virais</h3>
+        <ul>
+          <li><span class="tag fecal">Fecal-oral</span> HAV — Picornaviridae</li>
+          <li><span class="tag fecal">Fecal-oral</span> HEV — Hepeviridae</li>
+          <li><span class="tag blood">Parenteral</span> HBV — Hepadnaviridae</li>
+          <li><span class="tag blood">Parenteral</span> HCV — Flaviviridae</li>
+          <li><span class="tag blood">Parenteral</span> HDV — "viróide", depende do HBV</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Mortalidade por hepatite no Brasil (2000–2024)</h3>
+        <div class="stat-row">
+          <div class="stat"><div class="num">75,3%</div><div class="lbl">Hepatite C</div></div>
+          <div class="stat"><div class="num">22,0%</div><div class="lbl">Hepatite B</div></div>
+          <div class="stat"><div class="num">1,5%</div><div class="lbl">Hepatite A</div></div>
+          <div class="stat"><div class="num">0,9%</div><div class="lbl">Hepatite D</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Hepatite A</h3>
+        <p>Transmissão fecal-oral: saneamento precário, água e alimentos contaminados; recentemente também associada à transmissão sexual. Curso geralmente benigno, mas letalidade aumenta com a idade.</p>
+        <ul>
+          <li>Sintomas: fadiga, febre, dores musculares, enjoo, vômitos, dor abdominal, urina escura, icterícia.</li>
+          <li>Incubação: 15–50 dias; sintomas duram menos de 2 meses.</li>
+          <li>Diagnóstico: anti-HAV IgM.</li>
+          <li>Sem tratamento específico; evitar automedicação hepatotóxica.</li>
+          <li>Brasil: alta de 325% nos casos entre 2022–2024, sobretudo homens de 20-44 anos, Sul/Sudeste.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Hepatite B</h3>
+        <p>HBV é DNA-vírus envelopado (Hepadnaviridae), replica via transcriptase reversa formando cccDNA ("mini-cromossomo") no núcleo do hepatócito. O dano hepático não é causado diretamente pelo vírus, mas pela resposta imune (linfócitos T) contra as células infectadas.</p>
+        <ul>
+          <li>~2 bilhões de pessoas já infectadas; 350 milhões de portadores crônicos.</li>
+          <li>Transmissão: sexual, parenteral, perinatal, intrafamiliar.</li>
+          <li>Vacina no PNI desde 1998: dose ao nascer + 2, 4 e 6 meses; sem idade máxima.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="grid-column:1/-1;">
+        <h3>Marcadores sorológicos do HBV</h3>
+        <table class="markers">
+          <tr><th>Marcador</th><th>Significado</th></tr>
+          <tr><td>HBsAg</td><td>Vírus presente — infecção ativa (1º marcador a surgir)</td></tr>
+          <tr><td>Anti-HBs</td><td>Imunidade — cura ou vacinação (único que confere imunidade)</td></tr>
+          <tr><td>Anti-HBc IgM</td><td>Infecção recente</td></tr>
+          <tr><td>Anti-HBc IgG</td><td>Contato prévio / infecção antiga ou crônica</td></tr>
+          <tr><td>HBeAg</td><td>Alta replicação — alta infectividade</td></tr>
+          <tr><td>Anti-HBe</td><td>Fim da fase replicativa</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Hepatite C</h3>
+        <p>HCV é um RNA-vírus (Flaviviridae, Hepacivirus) de fita positiva que funciona diretamente como mRNA. Alta taxa de mutação gera <em>quasispecies</em> — dificulta resposta imune, favorece resistência a antivirais e impede o desenvolvimento de vacina.</p>
+        <ul>
+          <li>Prevalência global ~2,5% (177,5 milhões de adultos).</li>
+          <li>75% das infecções agudas são assintomáticas; 70–80% cronificam.</li>
+          <li>Cerca de 20% dos crônicos desenvolvem cirrose em ~20 anos; HCC surge a 1-4%/ano após cirrose estabelecida.</li>
+          <li>Transmissão predominantemente parenteral (transfusão, drogas injetáveis, hemodiálise, perfurocortantes); sexual/perinatal mais raras.</li>
+          <li>Diagnóstico: sorologia anti-HCV (ELISA + confirmatório) e RT-PCR (HCV-RNA, marcador de viremia).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Prevenção geral</h3>
+        <ul>
+          <li>Lavar bem as mãos e os alimentos (solução clorada para consumo cru).</li>
+          <li>Evitar contato com esgoto; saneamento básico adequado.</li>
+          <li>Cozinhar bem os alimentos; higienizar utensílios.</li>
+          <li>Uso de preservativos; higiene antes/depois das relações sexuais.</li>
+          <li>Triagem de doadores de sangue/órgãos; cuidado com material perfurocortante.</li>
+          <li>Vacinação (HAV e HBV disponíveis no calendário nacional).</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <div class="section-head"><span class="section-num">02</span><h2>Quiz — 50 questões</h2></div>
+
+    <div id="quiz-intro">
+      <p>Teste seus conhecimentos sobre Hepatites Virais (A, B e C): transmissão, sintomas, marcadores sorológicos, fisiopatologia e prevenção.</p>
+      <button class="btn-primary" onclick="startQuiz()">Começar quiz</button>
+    </div>
+
+    <div id="progress-wrap">
+      <div id="progress-track"><div id="progress-bar"></div></div>
+      <div id="progress-label">1 / 50</div>
+    </div>
+
+    <div id="question-card">
+      <div id="q-num"></div>
+      <p id="q-text"></p>
+      <div class="options" id="options"></div>
+      <div id="explain"></div>
+      <div id="next-wrap">
+        <button class="btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none;">Próxima →</button>
+      </div>
+    </div>
+
+    <div id="result-card">
+      <div class="score-label">Sua pontuação</div>
+      <div class="score" id="score-text">0 / 50</div>
+      <p id="result-msg"></p>
+      <div class="result-actions">
+        <button class="btn-primary" onclick="restartQuiz()">Refazer quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Material de estudo baseado no boletim epidemiológico de Hepatites Virais (Ministério da Saúde) e slides da disciplina.
+  </footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  {q:"O que caracteriza uma hepatite, do ponto de vista bioquímico?", o:["Aumento de creatinina e ureia","Alteração das enzimas hepáticas (ALT, AST, GGT)","Queda da glicemia","Aumento de plaquetas"], c:1, e:"Hepatite é a inflamação do fígado, marcada por alteração das enzimas hepáticas: alanina aminotransferase (ALT/TGP), aspartato aminotransferase (AST/TGO) e gamaglutamiltransferase (GGT)."},
+  {q:"A cor amarelada da icterícia se deve ao acúmulo de qual substância sob a pele?", o:["Bilirrubina","Albumina","Ferro","Colesterol"], c:0, e:"A icterícia ocorre pelo acúmulo de bilirrubina, causado por transtornos do fígado ou da vesícula biliar."},
+  {q:"Quais são sinais clínicos comuns das hepatites virais?", o:["Tosse, coriza e espirros","Náuseas, dor abdominal, icterícia e fadiga","Dor de garganta e rouquidão","Convulsões e rigidez de nuca"], c:1, e:"Os sinais clínicos clássicos das hepatites incluem náuseas, dor abdominal, icterícia e fadiga."},
+  {q:"No metabolismo da bilirrubina, o heme é desdobrado, junto com o ferro, em qual composto?", o:["Globina","Biliverdina","Urobilina","Estercobilina"], c:1, e:"O heme libera ferro e porfirina; a porfirina sofre desdobramento e origina a biliverdina, que depois é reduzida a bilirrubina não conjugada."},
+  {q:"A conjugação da bilirrubina no fígado ocorre com qual substância, pela enzima UGT1A1?", o:["Ácido glucarônico","Albumina","Globina","Ferro"], c:0, e:"A UDP-glicuroniltransferase (UGT1A1) conjuga a bilirrubina não conjugada com ácido glucarônico, formando a bilirrubina conjugada."},
+  {q:"Após ser conjugada no fígado, a bilirrubina é excretada principalmente através de:", o:["Suor","Bile, para o intestino","Saliva","Diretamente para os pulmões"], c:1, e:"A bilirrubina conjugada segue pela bile até o intestino, onde é convertida em urobilina/estercobilina."},
+  {q:"Qual composto, formado no intestino a partir da bilirrubina, é responsável pela cor característica das fezes?", o:["Urobilina","Estercobilina","Albumina","Biliverdina"], c:1, e:"A estercobilina (a partir do estercobilinogênio) confere a cor característica às fezes."},
+  {q:"A urobilina, reabsorvida e eliminada pelos rins, contribui para a cor:", o:["Da pele","Da urina","Do cabelo","Dos olhos"], c:1, e:"A urobilina, após reabsorção intestinal e circulação sanguínea, é eliminada pelos rins, contribuindo para a coloração da urina."},
+  {q:"O vírus da hepatite A (HAV) pertence a qual família?", o:["Hepadnaviridae","Picornaviridae","Flaviviridae","Hepeviridae"], c:1, e:"O HAV pertence à família Picornaviridae."},
+  {q:"O vírus da hepatite E (HEV) pertence a qual família?", o:["Hepeviridae","Picornaviridae","Hepadnaviridae","Flaviviridae"], c:0, e:"O HEV pertence à família Hepeviridae."},
+  {q:"O vírus da hepatite B (HBV) pertence a qual família?", o:["Flaviviridae","Picornaviridae","Hepadnaviridae","Hepeviridae"], c:2, e:"O HBV pertence à família Hepadnaviridae."},
+  {q:"O vírus da hepatite C (HCV) pertence a qual família?", o:["Hepadnaviridae","Flaviviridae","Picornaviridae","Hepeviridae"], c:1, e:"O HCV pertence à família Flaviviridae."},
+  {q:"O vírus da hepatite D (HDV) é classificado como:", o:["Retrovírus","Um \"viróide\", dependente do HBV","Bactéria intracelular","Prion"], c:1, e:"O HDV é descrito como um \"viróide\" que depende da coinfecção com o HBV para se replicar."},
+  {q:"Quais vírus de hepatite têm transmissão predominantemente entérica/fecal-oral?", o:["HBV e HCV","HAV e HEV","HDV e HBV","HCV e HDV"], c:1, e:"HAV e HEV têm transmissão entérica/fecal-oral; HBV, HCV e HDV têm transmissão parenteral."},
+  {q:"Segundo o boletim, qual vírus foi responsável pela maior parte dos óbitos por hepatites virais no Brasil (2000–2024)?", o:["Hepatite A","Hepatite B","Hepatite C","Hepatite D"], c:2, e:"A hepatite C respondeu por 75,3% dos óbitos associados às hepatites virais no período analisado."},
+  {q:"Qual foi a redução na mortalidade por hepatite C entre 2014 e 2024, segundo o boletim epidemiológico?", o:["30%","50%","60%","90%"], c:2, e:"Houve redução de 60% na mortalidade por hepatite C nesse período, segundo a matéria citada."},
+  {q:"E a redução na mortalidade por hepatite B no mesmo período (2014–2024)?", o:["20%","50%","65%","80%"], c:1, e:"A hepatite B teve queda de 50% na mortalidade entre 2014 e 2024."},
+  {q:"Qual é a meta da OMS de redução de mortalidade por hepatites entre 2015 e 2030?", o:["50%","65%","75%","90%"], c:1, e:"A meta da OMS é reduzir a mortalidade por hepatites em 65% entre 2015 e 2030."},
+  {q:"Qual foi o aumento percentual nos casos de hepatite A no Brasil entre 2022 e 2024?", o:["125%","225%","325%","425%"], c:2, e:"O país registrou alta de 325% nos casos de hepatite A entre 2022 e 2024."},
+  {q:"O surto recente de hepatite A no Brasil está associado principalmente a qual grupo?", o:["Crianças menores de 5 anos","Homens de 20 a 44 anos nas regiões Sul e Sudeste","Idosos acima de 70 anos","Gestantes"], c:1, e:"O avanço recente ocorreu principalmente entre homens de 20 a 44 anos, nas regiões Sul e Sudeste."},
+  {q:"O surto recente de hepatite A tem sido associado a qual via de transmissão adicional, além da fecal-oral clássica?", o:["Transmissão respiratória","Transmissão sexual","Transmissão por picada de inseto","Transmissão transplacentária"], c:1, e:"O surto recente está associado à transmissão sexual, motivando a ampliação da vacinação, inclusive a usuários de PrEP."},
+  {q:"Qual é a principal via de transmissão da hepatite A?", o:["Contato oral-fecal","Transfusão sanguínea","Via sexual exclusivamente","Picada de mosquito"], c:0, e:"A hepatite A tem como principal via de transmissão o contato oral-fecal, ligado a saneamento inadequado e consumo de água/alimentos contaminados."},
+  {q:"As transmissões por via percutânea ou parenteral do vírus da hepatite A são:", o:["A forma mais comum","Muito raras","Impossíveis","Tão comuns quanto a fecal-oral"], c:1, e:"O material afirma que as transmissões por via percutânea ou parenteral do HAV são muito raras."},
+  {q:"Quais sintomas iniciais são descritos como comuns na hepatite A?", o:["Fadiga, mal-estar, febre e dores musculares","Perda de audição e visão dupla","Convulsões e paralisia","Erupção cutânea generalizada"], c:0, e:"Os sintomas iniciais inespecíficos incluem fadiga, mal-estar, febre e dores musculares."},
+  {q:"Na hepatite A, a urina escura costuma surgir:", o:["Apenas após a cura","Antes do início da icterícia","Somente em casos crônicos","Nunca ocorre"], c:1, e:"A urina escura ocorre antes do início da fase em que a pessoa pode apresentar icterícia."},
+  {q:"Qual o período de incubação típico da hepatite A, segundo o material?", o:["1 a 3 dias","15 a 50 dias","6 meses a 1 ano","2 a 5 anos"], c:1, e:"Os sintomas costumam aparecer de 15 a 50 dias após a infecção e duram menos de dois meses."},
+  {q:"Como é feito o diagnóstico da infecção atual ou recente por hepatite A?", o:["Biópsia hepática","Pesquisa de anticorpos anti-HAV IgM no sangue","Ultrassonografia abdominal","Cultura de fezes"], c:1, e:"O diagnóstico é feito por exame de sangue pesquisando anticorpos anti-HAV IgM, detectáveis por cerca de seis meses."},
+  {q:"Existe tratamento antiviral específico para a hepatite A?", o:["Sim, obrigatório em todos os casos","Não; o foco é evitar automedicação e aliviar sintomas","Sim, mas só em crianças","Apenas com antibióticos"], c:1, e:"Não há tratamento específico; deve-se evitar automedicação, já que medicamentos tóxicos ao fígado podem piorar o quadro."},
+  {q:"Sobre prevenção da hepatite A, qual concentração de água sanitária é recomendada para higienizar alimentos crus?", o:["Água sanitária a 2,5%, 10 ml por litro de água, por 15 minutos","Água sanitária pura, sem diluição","Álcool 70%","Vinagre puro"], c:0, e:"Recomenda-se solução com 1 litro de água + 10 ml (1 colher de sopa rasa) de água sanitária a 2,5%, por 15 minutos."},
+  {q:"Quantos bilhões de pessoas já foram infectadas pelo HBV, segundo o material?", o:["500 milhões","1 bilhão","2 bilhões","5 bilhões"], c:2, e:"O material cita cerca de 2 bilhões de pessoas infectadas pelo HBV ao longo do tempo."},
+  {q:"Aproximadamente quantos portadores crônicos de HBV existem no mundo?", o:["50 milhões","150 milhões","350 milhões","700 milhões"], c:2, e:"Estima-se cerca de 350 milhões de portadores crônicos de HBV."},
+  {q:"Segundo o material, o HBV é quantas vezes mais infeccioso que o HIV?", o:["10 vezes","50 vezes","100 vezes","500 vezes"], c:2, e:"O material afirma que o HBV é cerca de 100 vezes mais infeccioso que o HIV."},
+  {q:"O genoma do HBV é composto por:", o:["RNA de fita simples","DNA de fita dupla incompleta, com replicação por transcriptase reversa","DNA de fita simples","RNA de fita dupla"], c:1, e:"O HBV é um DNA-vírus envelopado, com fita de DNA dupla incompleta e replicação via enzima transcriptase reversa."},
+  {q:"Qual receptor o HBV utiliza para entrar no hepatócito?", o:["CD81","NTCP","ACE2","CCR5"], c:1, e:"O HBV entra no hepatócito via receptor NTCP, seguido de endocitose e liberação do DNA viral."},
+  {q:"O que é o cccDNA formado no núcleo do hepatócito infectado pelo HBV?", o:["Um fragmento de RNA mensageiro","Uma espécie de \"mini-cromossomo\" viral estável","Um antígeno de superfície","Um anticorpo neutralizante"], c:1, e:"O cccDNA (covalently closed circular DNA) funciona como um \"mini-cromossomo\" que serve de molde para a transcrição viral, sendo central na persistência da infecção."},
+  {q:"No ciclo replicativo do HBV, o RNA pré-genômico é convertido em DNA viral por meio de:", o:["Transcrição reversa","Splicing alternativo","Fosforilação oxidativa","Metilação do DNA"], c:0, e:"O RNA pré-genômico sofre transcrição reversa (RNA → DNA), etapa central da replicação do HBV."},
+  {q:"O dano hepático na hepatite B é causado principalmente por:", o:["Efeito citopático direto do vírus","Resposta imune do próprio hospedeiro (linfócitos T)","Toxinas produzidas pelo HBV","Reação alérgica a proteínas virais"], c:1, e:"O HBV não é diretamente citotóxico; o dano decorre do ataque do sistema imune (linfócitos T) aos hepatócitos infectados, causando inflamação, necrose e elevação de TGO/TGP."},
+  {q:"Qual antígeno do HBV é considerado o marcador de infecção ativa, detectado no exame de sangue?", o:["HBcAg","HBsAg","HBeAg","Anti-HBs"], c:1, e:"O HBsAg (antígeno de superfície) é o marcador de infecção ativa detectado no exame de sangue."},
+  {q:"O HBcAg (antígeno do core) tem qual característica particular?", o:["É o primeiro marcador a surgir no sangue","Não aparece diretamente no exame, mas gera anticorpos detectáveis","Confere imunidade quando presente","É exclusivo de infecções crônicas"], c:1, e:"O HBcAg não é detectado diretamente no exame de sangue, mas estimula a produção de anticorpos (anti-HBc)."},
+  {q:"A positividade do HBeAg indica:", o:["Cura da infecção","Alta replicação viral e alta infectividade","Imunidade vacinal","Ausência de infecção"], c:1, e:"O HBeAg está relacionado à replicação viral; sua presença indica alta infectividade."},
+  {q:"Qual marcador sorológico indica imunidade ao HBV (por cura ou vacinação)?", o:["HBsAg","Anti-HBc","Anti-HBs","HBeAg"], c:2, e:"O Anti-HBs indica imunidade, seja por cura da infecção, seja por vacinação."},
+  {q:"O Anti-HBc IgM é marcador de:", o:["Infecção recente","Imunidade vacinal","Infecção antiga resolvida","Ausência de contato com o vírus"], c:0, e:"O Anti-HBc IgM indica infecção recente pelo HBV."},
+  {q:"O Anti-HBc IgG é marcador de:", o:["Infecção aguda inicial","Infecção antiga ou crônica","Vacinação isolada","Ausência de exposição ao vírus"], c:1, e:"O Anti-HBc IgG é marcador de infecção antiga ou crônica, indicando contato prévio com o vírus."},
+  {q:"No perfil sorológico de pessoa vacinada contra hepatite B (sem infecção prévia), qual marcador aparece isoladamente positivo?", o:["HBsAg","Anti-HBc","Anti-HBs","HBeAg"], c:2, e:"O Anti-HBs é o único anticorpo presente isoladamente em pessoas vacinadas, sem HBsAg ou Anti-HBc."},
+  {q:"Segundo o quadro do material, no perfil de \"infecção passada resolvida\", qual é o resultado do HBsAg?", o:["Positivo","Negativo","Indeterminado","Só positivo em crianças"], c:1, e:"Na infecção passada resolvida, o HBsAg é negativo, enquanto Anti-HBc IgG, Anti-HBe e Anti-HBs são positivos."},
+  {q:"Quais são as principais vias de transmissão do HBV, segundo o material?", o:["Sexual, parenteral, perinatal e intrafamiliar","Apenas respiratória","Apenas por picada de inseto","Somente por água contaminada"], c:0, e:"O material cita transmissão sexual, parenteral, perinatal e intrafamiliar como vias do HBV."},
+  {q:"O que caracteriza a hepatite B aguda e cura, segundo o perfil sorológico apresentado?", o:["HBsAg positivo persistente por mais de 6 meses","Anti-HBc e anti-HBs positivos, com HBV-DNA indetectável e ALT/TGP normais","HBeAg sempre positivo","Ausência de qualquer anticorpo"], c:1, e:"Na hepatite B aguda com cura: anti-HBc e anti-HBs positivos (+/- HBsAg), HBV-DNA negativo/indetectável e níveis normais de ALT/TGP."},
+  {q:"Para ser classificada como hepatite B crônica, o HBsAg deve permanecer positivo por quanto tempo?", o:["Mais de 2 semanas","Mais de 1 mês","Mais de 6 meses","Mais de 5 anos"], c:2, e:"A hepatite B crônica é definida por HBsAg positivo por mais de 6 meses, com elevação persistente ou intermitente de ALT/AST."},
+  {q:"Segundo o mapa de prevalência do HBsAg, qual faixa é considerada de alta prevalência?", o:["<2%","2-6%","≥8%","Exatamente 5%"], c:2, e:"Prevalência de HBsAg ≥8% é classificada como alta; 2-6% como moderada; <2% como baixa."},
+  {q:"Desde que ano o Brasil ampliou a vacinação de recém-nascidos contra hepatite B no PNI?", o:["1988","1998","2008","2018"], c:1, e:"A vacinação ampla de recém-nascidos ocorre desde 1998, com 1ª dose ao nascer e doses aos 2, 4 e 6 meses."},
+  {q:"Existe idade máxima para receber a vacina contra hepatite B no PNI?", o:["Sim, até 15 anos","Sim, até 60 anos","Não existe idade máxima, mas recomenda-se vacinar o mais cedo possível","Sim, apenas em gestantes"], c:2, e:"Segundo o material, não existe idade máxima para a vacina, mas há recomendação de vacinar o quanto antes."},
+  {q:"A qual família e gêneros pertence o vírus da hepatite C (HCV)?", o:["Picornaviridae; gênero Enterovirus","Flaviviridae; gêneros Pestivirus, Flavivirus e Hepacivirus","Hepadnaviridae; gênero Orthohepadnavirus","Retroviridae; gênero Lentivirus"], c:1, e:"O HCV pertence à família Flaviviridae, com gêneros relacionados Pestivirus, Flavivirus e Hepacivirus (sendo Hepacivirus o gênero do HCV)."},
+  {q:"Qual é a prevalência global estimada do HCV, segundo o material?", o:["0,5%","2,5% (177,5 milhões de adultos)","10%","25%"], c:1, e:"A prevalência global total do HCV é de aproximadamente 2,5%, equivalente a 177,5 milhões de adultos infectados."},
+  {q:"Qual é a taxa de cronicidade da infecção pelo HCV, segundo o material?", o:["Menor que 10%","Cerca de 30%","Alto índice, maior que 80%","100% dos casos"], c:2, e:"O material destaca alto índice de cronicidade do HCV, maior que 80%, sendo a principal causa de transplante hepático."},
+  {q:"O que são as \"quasispecies\" na hepatite C?", o:["Diferentes espécies de mosquitos transmissores","Amplo espectro de variantes genéticas do HCV, geradas por mutações, infectando um mesmo hospedeiro","Bactérias oportunistas associadas ao HCV","Tipos de hepatócitos resistentes ao vírus"], c:1, e:"As quasispecies são variantes do HCV geradas pelo acúmulo de mutações, dificultando a resposta imune, favorecendo resistência a antivirais e dificultando a produção de vacinas."},
+  {q:"No ciclo do HCV, o RNA viral de fita positiva, ao entrar na célula, funciona diretamente como:", o:["DNA molde","mRNA para tradução em ribossomos","Enzima transcriptase reversa","Antígeno de superfície"], c:1, e:"O RNA (+) do HCV já funciona como mRNA, sendo traduzido diretamente pelos ribossomos em uma poliproteína única."},
+  {q:"Quais são exemplos de receptores utilizados pelo HCV para entrada na célula?", o:["NTCP e ACE2","CD81, SR-BI e claudinas","CCR5 e CD4","TLR4 e MyD88"], c:1, e:"O material cita CD81, SR-BI e claudinas como receptores envolvidos na entrada do HCV."},
+  {q:"A enzima responsável pela replicação do RNA do HCV é:", o:["Transcriptase reversa","RNA polimerase (NS5B)","DNA polimerase","Helicase do HBV"], c:1, e:"A replicação do HCV ocorre pela RNA polimerase viral NS5B, convertendo RNA (+) em RNA (-) e depois novamente em RNA (+)."},
+  {q:"O dano hepático crônico na hepatite C decorre principalmente de:", o:["Efeito citopático direto e imediato do vírus","Inflamação crônica persistente, com escape imune por mutações e fibrose progressiva","Reação alérgica aguda","Ausência total de resposta imune"], c:1, e:"Há inflamação crônica persistente porque o sistema imune não elimina totalmente o vírus (que escapa por mutações), levando a fibrose progressiva, cirrose e risco de câncer hepático."},
+  {q:"No processo de fibrose hepática por HCV crônico, quais células se ativam e se transformam em miofibroblastos?", o:["Células de Kupffer","Células estreladas hepáticas","Hepatócitos maduros","Células endoteliais sinusoidais"], c:1, e:"Citocinas como TGF-β ativam as células estreladas hepáticas, que se transformam em miofibroblastos produtores de colágeno, levando à fibrose."},
+  {q:"Qual é o período de incubação típico da hepatite C, segundo o material?", o:["1-2 dias","3-12 semanas","1-2 anos","5-10 anos"], c:1, e:"O período de incubação da hepatite C é de aproximadamente 3 a 12 semanas."},
+  {q:"Que percentual das infecções agudas por HCV é descrito como assintomático?", o:["25%","50%","75%","95%"], c:2, e:"A infecção aguda pelo HCV é normalmente assintomática em cerca de 75% dos casos."},
+  {q:"Qual o índice de progressão para cronicidade da hepatite C, segundo o material?", o:["10-20%","30-40%","70-80%","95-100%"], c:2, e:"O aspecto clínico mais importante da hepatite C é o alto índice de progressão à cronicidade, de 70-80%."},
+  {q:"Cerca de que porcentagem dos pacientes crônicos de hepatite C desenvolve cirrose em aproximadamente 20 anos?", o:["5%","20%","50%","90%"], c:1, e:"Cerca de 20% dos pacientes crônicos desenvolvem cirrose em cerca de 20 anos, segundo o material."},
+  {q:"Uma vez estabelecida a cirrose por HCV, qual a taxa anual de desenvolvimento de carcinoma hepatocelular (HCC)?", o:["0,1-0,5% ao ano","1-4% ao ano","10-15% ao ano","30% ao ano"], c:1, e:"Após a cirrose estabelecida, a taxa de desenvolvimento de HCC é de 1-4% ao ano."},
+  {q:"Quais fatores do hospedeiro podem interferir na evolução da hepatite C, segundo o material?", o:["Cor dos olhos e tipo sanguíneo","Idade na infecção, sexo, coinfecção com HBV/HIV e consumo de álcool","Altura e peso corporal","Grupo étnico exclusivamente"], c:1, e:"Fatores do hospedeiro citados incluem idade no momento da infecção, sexo, coinfecção com HBV ou HIV e consumo de álcool."},
+  {q:"Na história natural da hepatite C aguda representada no material, qual porcentagem dos infectados cura espontaneamente?", o:["10%","20%","50%","80%"], c:1, e:"Segundo o esquema apresentado, cerca de 20% dos infectados curam, enquanto 80% cronificam."},
+  {q:"Quais são as principais vias de transmissão parenteral do HCV citadas?", o:["Transfusão/transplante de doador infectado, uso de drogas injetáveis, hemodiálise e acidentes perfurocortantes","Apenas via respiratória","Exclusivamente por picada de inseto","Somente por água contaminada"], c:0, e:"O material cita transfusão ou transplante de doador infectado, uso de drogas injetáveis, hemodiálise prolongada e acidentes com material perfurocortante."},
+  {q:"Segundo o gráfico de fatores de risco para hepatite C aguda (CDC, 1990-1993), qual foi o fator mais associado aos casos?", o:["Hemodiálise","Baixo status socioeconômico","Transfusões","Exposição sexual/domiciliar"], c:1, e:"O gráfico mostra o baixo status socioeconômico como o maior fator de risco (44%), seguido do uso de drogas injetáveis (38%)."},
+  {q:"Sobre transmissão sexual/intrafamiliar do HCV, o material menciona risco aumentado em qual situação?", o:["Contato casual em ambiente de trabalho","Exposição sexual/domiciliar com paciente anti-HCV positivo e múltiplos parceiros sexuais","Compartilhar talheres em casa","Convívio escolar"], c:1, e:"O risco é maior em exposição sexual/domiciliar com paciente anti-HCV positivo, especialmente havendo múltiplos parceiros sexuais."},
+  {q:"Que percentual dos casos de hepatite C é classificado como esporádico, sem fator de risco identificável?", o:["Até 5%","Até 40%","Até 70%","100%"], c:1, e:"O material indica que até 40% dos casos são esporádicos, sem fator de risco identificável."},
+  {q:"Qual exame é utilizado como triagem inicial (teste sorológico) para hepatite C?", o:["RT-PCR quantitativo","ELISA","Biópsia hepática","Ultrassom com Doppler"], c:1, e:"O ELISA é utilizado como triagem inicial na detecção de anti-HCV, seguido de Imunoblot como teste confirmatório."},
+  {q:"Após quanto tempo da infecção o anticorpo anti-HCV é inicialmente detectado, segundo o material?", o:["1-2 dias","8-10 semanas","1 ano","5 anos"], c:1, e:"O anticorpo anti-HCV é inicialmente detectado 8-10 semanas após a infecção, sendo um marcador não relacionado diretamente ao curso da infecção."},
+  {q:"O teste molecular que detecta HCV-RNA é considerado marcador de:", o:["Imunidade","Viremia","Cura definitiva","Vacinação prévia"], c:1, e:"A detecção de HCV-RNA (por RT-PCR) é marcador de viremia, detectável antes do anti-HCV e presente na hepatite C crônica."},
+  {q:"O RT-PCR para HCV pode ser realizado de forma:", o:["Somente qualitativa","Somente quantitativa","Qualitativa e quantitativa","Não é utilizado na prática"], c:2, e:"O RT-PCR pode ser um teste qualitativo (detecta presença do vírus) ou quantitativo (mede a carga viral)."},
+  {q:"Quais são medidas de prevenção da hepatite C citadas no material?", o:["Vacina específica contra HCV","Seleção de doadores de tecido/órgão/sangue, mudança de comportamentos de risco e precauções com sangue/fluidos corpóreos","Uso de antibióticos profiláticos","Isolamento respiratório"], c:1, e:"Como não há vacina para hepatite C, a prevenção se baseia em seleção de doadores, modificação de comportamentos de risco e precauções com sangue e fluidos corpóreos."},
+  {q:"Segundo a peça de conscientização citada, qual proporção de pessoas no mundo está contaminada com hepatite B ou C?", o:["1 a cada 3","1 a cada 12","1 a cada 50","1 a cada 100"], c:1, e:"A peça afirma que uma a cada 12 pessoas no mundo está contaminada com o vírus das hepatites B ou C."},
+  {q:"Segundo essa mesma peça, qual percentual das pessoas contaminadas por HBV/HCV não sabe que tem a infecção?", o:["50%","75%","95%","10%"], c:2, e:"A peça informa que 95% das pessoas contaminadas não sabem, pois não há sintomas e o vírus não é identificado em exames de rotina."},
+  {q:"O que diferencia principalmente a transmissão do HAV/HEV da transmissão do HBV/HCV/HDV?", o:["HAV/HEV são de transmissão entérica (fecal-oral); HBV/HCV/HDV são de transmissão parenteral","Não há diferença relevante","Apenas a cor do vírus ao microscópio","HAV/HEV só afetam crianças"], c:0, e:"HAV e HEV têm transmissão entérica/fecal-oral, enquanto HBV, HCV e HDV têm transmissão predominantemente parenteral."},
+  {q:"Comparando as três principais hepatites (A, B e C) quanto à cronicidade, qual afirmação está correta?", o:["A hepatite A costuma cronificar; B e C não","Hepatites B e C têm potencial de cronificação; a hepatite A é tipicamente autolimitada","Nenhuma das três cronifica","Todas cronificam igualmente em 100% dos casos"], c:1, e:"A hepatite A é geralmente autolimitada e sem tratamento específico necessário; já HBV e HCV têm importante potencial de cronificação, cirrose e câncer hepático."},
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz(){
+  document.getElementById('quiz-intro').style.display='none';
+  document.getElementById('result-card').style.display='none';
+  document.getElementById('progress-wrap').style.display='flex';
+  document.getElementById('question-card').style.display='block';
+  current = 0; score = 0;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+  const total = QUESTIONS.length;
+  const item = QUESTIONS[current];
+  document.getElementById('q-num').textContent = `Questão ${current+1} de ${total}`;
+  document.getElementById('q-text').textContent = item.q;
+  document.getElementById('progress-label').textContent = `${current+1} / ${total}`;
+  document.getElementById('progress-bar').style.width = `${(current/total)*100}%`;
+
+  const optsWrap = document.getElementById('options');
+  optsWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  item.o.forEach((opt, idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="letter">${letters[idx]}</span><span>${opt}</span>`;
+    btn.onclick = ()=>selectOption(idx, btn);
+    optsWrap.appendChild(btn);
+  });
+
+  document.getElementById('explain').style.display='none';
+  document.getElementById('explain').textContent='';
+  document.getElementById('next-btn').style.display='none';
+}
+
+function selectOption(idx, btn){
+  if(answered) return;
+  answered = true;
+  const item = QUESTIONS[current];
+  const allBtns = document.querySelectorAll('.opt-btn');
+  allBtns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i === item.c) b.classList.add('correct');
+    else if(i === idx) b.classList.add('wrong');
+  });
+  if(idx === item.c) score++;
+
+  const exp = document.getElementById('explain');
+  exp.style.display='block';
+  exp.textContent = item.e;
+
+  document.getElementById('next-btn').style.display='inline-block';
+  document.getElementById('next-btn').textContent = current === QUESTIONS.length-1 ? 'Ver resultado →' : 'Próxima →';
+}
+
+function nextQuestion(){
+  if(current < QUESTIONS.length-1){
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById('progress-bar').style.width = '100%';
+  document.getElementById('question-card').style.display='none';
+  document.getElementById('progress-wrap').style.display='none';
+  document.getElementById('result-card').style.display='block';
+  const total = QUESTIONS.length;
+  document.getElementById('score-text').textContent = `${score} / ${total}`;
+  const pct = Math.round((score/total)*100);
+  let msg;
+  if(pct >= 90) msg = `Excelente! ${pct}% de acertos — domínio sólido do conteúdo.`;
+  else if(pct >= 70) msg = `Muito bom! ${pct}% de acertos — revise os pontos que errou.`;
+  else if(pct >= 50) msg = `${pct}% de acertos. Vale revisar o resumo antes de tentar novamente.`;
+  else msg = `${pct}% de acertos. Releia o resumo com calma e tente de novo.`;
+  document.getElementById('result-msg').textContent = msg;
+}
+
+function restartQuiz(){
+  startQuiz();
+}
+</script>
+</body>
+</html>
